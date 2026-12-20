@@ -1,0 +1,32 @@
+# Copy this file to .github/workflows/ci.yml on GitHub (requires GitHub Actions / Workflows write permission)
+name: AURAYAN CI
+
+on:
+  push:
+    branches: [main, feat/cinematic-image-based-experience]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript check
+        run: npm run lint
+
+      - name: Run unit tests
+        run: npx tsx --test src/utils/commerce.test.ts src/utils/orderLifecycle.test.ts src/utils/fragranceMatcher.test.ts
+
+      - name: Production build
+        run: npm run build

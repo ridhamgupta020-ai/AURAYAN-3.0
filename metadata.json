@@ -1,0 +1,6 @@
+{
+  "name": "AURAYAN",
+  "description": "Cinematic image-based luxury haute parfumerie e-commerce platform with GSAP scroll-driven bottle opening, six fragrance environments, zero runtime 3D/WebGL, Supabase backend blueprint, and Cash on Delivery checkout.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
