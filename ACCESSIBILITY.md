@@ -1,95 +1,157 @@
-# Accessibility
+# Accessibility — AURAYAN 3.0
 
-<!--
-Include a brief statement describing why accessibility matters to your
-project, who should be able to use and contribute to it, and what this
-document covers, such as your accessibility commitments, contributor
-expectations, and issue-reporting process.
+> Luxury should be accessible to everyone.
 
-Write for people who may read this after encountering a barrier. Use plain
-language and describe user experiences rather than relying on legal
-language, technical jargon, or standards codes.
--->
+AURAYAN is committed to creating an inclusive digital fragrance shopping experience that welcomes people with different abilities, devices, preferences, and accessibility needs.
 
-## Priorities
+This document outlines our accessibility priorities, contributor expectations, reporting process, and commitment to continuous improvement.
 
-<!--
-Describe the outcomes the project prioritizes and how it works toward them.
-If you name a WCAG level as an accessibility target, make clear that it is
-an aspirational goal rather than a verified conformance claim. Only claim
-conformance after an evaluation, and identify the evaluated scope, date,
-method, and evaluator. Also describe the areas you prioritize, such as
-keyboard, screen reader, content, or language support.
--->
+## 🎯 Priorities
 
-## Contributor expectations
+Our accessibility goal is to work toward WCAG 2.2 Level AA. This is an aspirational target, not a verified claim of conformance.
 
-<!--
-Describe the accessibility guardrails that apply to contributions,
-including relevant testing, documentation, and continuous integration
-checks. Name specific tools only when the project uses them, and explain
-what evidence contributors should include with user-facing changes.
--->
+We prioritize:
 
-## Reporting accessibility issues
+- Accessible navigation using a keyboard.
+- Screen reader-friendly content and controls.
+- Clear typography and readable text.
+- Sufficient color contrast.
+- Meaningful alternative text for images.
+- Accessible authentication and checkout forms.
+- Responsive layouts across screen sizes.
+- Visible keyboard focus indicators.
+- Clear error and validation messages.
+- Reduced-motion alternatives for cinematic animations.
+- Shopping functionality that does not depend on animation or hover interactions.
 
-<!--
-Provide a direct, accessible way to report a barrier or request help.
-Invite useful context such as the affected task, URL, observed behavior,
-browser, operating system, and assistive technology. Make screenshots or
-recordings optional and do not require disability disclosure.
--->
+## 🤝 Contributor Expectations
+
+All contributors should consider accessibility when introducing new features or modifying existing interfaces.
+
+Contributors are expected to:
+
+- Use meaningful, semantic HTML.
+- Provide descriptive labels for form controls.
+- Ensure interactive elements support keyboard navigation.
+- Maintain readable typography and sufficient contrast.
+- Provide meaningful alternative text for informative images.
+- Avoid unnecessary motion and flashing effects.
+- Respect reduced-motion preferences.
+- Test responsive layouts.
+- Preserve accessible navigation and shopping functionality.
+- Document known accessibility limitations introduced by changes.
+
+Pull requests involving user-facing changes should include relevant screenshots, testing details, and accessibility findings.
+
+Automated accessibility testing is encouraged alongside manual evaluation.
+
+## 📬 Reporting Accessibility Issues
+
+If you encounter an accessibility barrier while using AURAYAN, please contact us.
+
+| Contact Method | Details |
+|---|---|
+| GitHub Issues | [Report an accessibility issue](https://github.com/ridhamgupta020-ai/AURAYAN-3.0/issues/new) |
+| Email | [ridhamgupta020@gmail.com](mailto:ridhamgupta020@gmail.com) |
+| Website | [AURAYAN](https://aurayan-30.vercel.app/) |
+
+When reporting an issue, please include any information that may help us understand the problem:
+
+- The affected page or URL.
+- The task you were trying to complete.
+- What happened.
+- What you expected to happen.
+- Your browser and device.
+- Assistive technology, if relevant.
+- Optional screenshots or recordings.
+
+You are not required to disclose a disability or provide medical information.
 
 ### Severity
 
-<!--
-If your project uses severity levels, define them and give practical
-examples based on how strongly a barrier affects a user's ability to
-complete a task. Keep labels consistent with your issue template and
-resolution targets if those processes exist. Maintainers can assign or
-confirm severity during triage; reporters do not need to.
--->
+| Severity | Description | Example |
+|---|---|---|
+| Critical | Prevents completion of an essential task | Unable to sign in or place an order |
+| High | Creates a major barrier with limited alternatives | Unable to navigate products using a keyboard |
+| Medium | Makes an interaction unnecessarily difficult | Poor contrast or unclear form instructions |
+| Low | Reduces usability without blocking a task | Inconsistent spacing or minor labeling problems |
 
-### How we respond
+Project maintainers will assess severity during triage. Reporters do not need to determine the severity themselves.
 
-<!--
-Explain what reporters can expect after submitting an accessibility issue,
-including acknowledgement, status updates, workarounds, expected timelines,
-and opportunities to verify a fix. Use commitments your project can
-consistently uphold.
--->
+### How We Respond
 
-## Ownership and maintenance
+Project maintainers aim to:
 
-<!--
-Identify the team, role, or maintainer responsible for accessibility and
-describe their responsibilities to the project. Include the review cadence
-and how ownership transfers when responsibilities change.
--->
+1. Acknowledge accessibility reports as resources permit.
+2. Review and assess the reported barrier.
+3. Prioritize issues according to their impact.
+4. Provide available workarounds where possible.
+5. Implement and test appropriate fixes.
+6. Invite feedback to help verify improvements.
 
-## Supported environments
+Resolution times depend on issue complexity, severity, and maintainer availability.
 
-<!--
-List the platforms, devices, browsers, input methods, and assistive
-technologies the project supports or has tested. Include versions where
-useful, note partial support, and avoid implying support for combinations
-that have not been evaluated.
--->
+## 👨‍💻 Ownership and Maintenance
 
-## Known limitations
+Accessibility is maintained by the AURAYAN project maintainers.
 
-<!--
-Describe known barriers in terms of the affected user experience, such as
-"videos do not have captions," rather than standards codes. Include
-available workarounds or equivalent access and link to tracked issues. If
-no limitations are currently documented, describe what has been tested
-instead of claiming that no barriers exist.
--->
+**Project Maintainer:** Ridham Gupta
 
-## Feedback and improvements
+Responsibilities include:
 
-<!--
-Explain how users and contributors can suggest improvements to this
-statement or the project's accessibility practices. Direct active
-accessibility barriers to the reporting process above.
--->
+- Reviewing accessibility-related reports.
+- Encouraging accessible development practices.
+- Monitoring accessibility improvements.
+- Reviewing significant interface changes.
+- Maintaining accessibility documentation.
+
+This document should be reviewed periodically and whenever major UI/UX changes are introduced. If project ownership changes, accessibility responsibilities should be transferred to the appropriate maintainers.
+
+## 💻 Target Environments
+
+AURAYAN is designed to accommodate the following environments:
+
+| Category | Target Environment |
+|---|---|
+| Desktop | Windows, macOS, Linux |
+| Mobile | Android, iOS |
+| Browsers | Chrome, Safari, Firefox, Edge |
+| Input methods | Keyboard, mouse, touch |
+| Screen readers | NVDA, VoiceOver, TalkBack |
+| Display preferences | Browser zoom and reduced motion |
+
+These are intended compatibility targets. Comprehensive testing across every listed combination has not yet been completed.
+
+## ⚠️ Known Limitations
+
+AURAYAN remains under active development.
+
+Areas requiring further accessibility evaluation include:
+
+- Scroll-driven perfume animations.
+- Interactive product photography and image galleries.
+- Keyboard navigation throughout shopping workflows.
+- Authentication and checkout form behavior.
+- Screen reader compatibility.
+- Cross-device navigation and responsive layouts.
+
+Where possible, essential product information and shopping actions should remain accessible through static content and standard controls.
+
+A complete independent accessibility evaluation has not yet been conducted.
+
+## 🔄 Feedback and Improvements
+
+Accessibility is an ongoing responsibility.
+
+Users and contributors are encouraged to suggest improvements, report barriers, and participate in discussions about making AURAYAN more inclusive.
+
+- [Report an Issue](https://github.com/ridhamgupta020-ai/AURAYAN-3.0/issues)
+- [Join Community Discussions](https://github.com/ridhamgupta020-ai/AURAYAN-3.0/discussions)
+
+---
+
+**AURAYAN 3.0**
+
+Maintained by Ridham Gupta
+
+**Inclusive Design · Accessible Technology · Luxury for Everyone**
