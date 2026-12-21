@@ -45,7 +45,7 @@ export function HorizontalShowcase({ products }: HorizontalShowcaseProps) {
           scrollTrigger: {
             trigger: wrapper,
             start: 'top top',
-            end: () => `+=${(slides.length - 1) * Math.round(window.innerHeight * 0.92)}`,
+            end: () => `+=${(slides.length - 1) * Math.round(window.innerHeight * 0.48)}`,
             scrub: 0.75,
             pin: true,
             anticipatePin: 1,
@@ -85,7 +85,7 @@ export function HorizontalShowcase({ products }: HorizontalShowcaseProps) {
     <section
       ref={wrapperRef}
       aria-label="Six fragrance environments showcase"
-      className="relative w-full overflow-hidden border-t aurayan-hairline bg-[#080808]"
+      className="relative w-full overflow-hidden border-t aurayan-hairline bg-[#101010]"
     >
       {/* Desktop Pinned Horizontal Presentation */}
       <div className="hidden lg:block relative h-screen w-full overflow-hidden">
@@ -300,7 +300,7 @@ export function HorizontalShowcase({ products }: HorizontalShowcaseProps) {
                     className="inline-flex h-10 items-center gap-2 border aurayan-hairline bg-[#080808]/70 px-4 text-xs text-[#F5F1E8]"
                   >
                     <Eye className="h-3.5 w-3.5" />
-                    <span>Inspect Layer</span>
+                  <span>Explore</span>
                   </Link>
                 </div>
               </div>

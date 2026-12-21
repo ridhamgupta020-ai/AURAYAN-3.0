@@ -23,26 +23,26 @@ interface OpeningChapter {
 const OPENING_CHAPTERS: OpeningChapter[] = [
   {
     index: '01',
-    label: 'Alignment',
-    title: 'Sealed in Smoked Obsidian',
-    copy: 'Photographed straight-on against dark volcanic stone so every bevel, engraved plaque, and metallic edge sits in calm architectural balance.',
+    label: 'First impression',
+    title: 'A form made to be remembered',
+    copy: 'Sculptural glass catches the light, holding a fragrance with unmistakable presence.',
   },
   {
     index: '02',
-    label: 'Compression',
-    title: 'The Weighted Magnetic Lift',
-    copy: 'As you scroll, the camera pushes closer while the isolated cap layer rises vertically along its true studio seam — fully reversible in both directions.',
+    label: 'The opening',
+    title: 'A quiet invitation',
+    copy: 'A considered gesture gives way to the first notes, unfolding slowly on the skin.',
   },
   {
     index: '03',
     label: 'Reveal',
-    title: 'Machined Gold Atomizer Core',
+    title: 'A warmth that unfolds',
     copy: 'A warm amber accord rises from the heart, softened by the glow of resin and precious woods.',
   },
   {
     index: '04',
     label: 'Presentation',
-    title: 'Layered Depth Without 3D',
+    title: 'Made for the moment',
     copy: 'A considered composition of scent and form, made to linger long after the first impression.',
   },
 ];
@@ -174,7 +174,7 @@ export function HomePage() {
       {/* 1. Full-Viewport Cinematic Hero (Pure Photography + Parallax + Canvas 2D Particles) */}
       <section
         ref={heroRef}
-        className="relative min-h-[calc(100vh-4rem)] w-full overflow-hidden flex items-end"
+        className="relative min-h-[calc(100svh-4rem)] w-full overflow-hidden flex items-center"
         style={{ perspective: '1200px' }}
       >
         <img
@@ -193,7 +193,7 @@ export function HomePage() {
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(95deg, rgba(8,8,8,0.95) 0%, rgba(8,8,8,0.72) 48%, rgba(8,8,8,0.34) 100%), linear-gradient(to top, rgba(8,8,8,0.96) 0%, rgba(8,8,8,0.12) 45%, rgba(8,8,8,0.4) 100%)',
+              'linear-gradient(90deg, rgba(16,16,16,0.82) 0%, rgba(16,16,16,0.42) 48%, rgba(16,16,16,0.04) 100%), linear-gradient(to top, rgba(16,16,16,0.60), transparent 42%)',
           }}
         />
 
@@ -208,17 +208,17 @@ export function HomePage() {
               AURAYAN · Haute Parfumerie
             </p>
             <h1 className="font-display text-[clamp(2.85rem,6.4vw,5.6rem)] font-medium leading-[1.0] text-[#F5F1E8]">
-              The Art of Leaving an Impression
+              Fragrance. Beyond the Ordinary.
             </h1>
             <p className="max-w-xl text-base leading-relaxed text-[#CFC9BC] sm:text-lg">
-              Fragrance with presence. Six singular compositions, each made to become part of your story.
+              Discover a collection that expresses individuality through scent.
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <Link
                 to="/shop"
                 className="inline-flex h-12 items-center gap-2.5 bg-[#D4AF37] px-7 text-xs font-semibold text-[#080808] hover:bg-[#E2C567] transition-colors whitespace-nowrap"
               >
-                <span>Discover Collection</span>
+                <span>Explore the Collection</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
@@ -226,7 +226,7 @@ export function HomePage() {
                 className="inline-flex h-12 items-center gap-2 border aurayan-hairline bg-[#080808]/65 px-6 text-xs font-medium text-[#F5F1E8] hover:border-[#D4AF37] hover:text-[#D4AF37] transition-colors whitespace-nowrap"
               >
                 <Eye className="h-4 w-4" />
-                <span>Open Image Atelier</span>
+                <span>Find Your Fragrance</span>
               </Link>
             </div>
           </div>
@@ -241,7 +241,7 @@ export function HomePage() {
       >
         <div className="mx-auto grid max-w-[1440px] grid-cols-1 lg:grid-cols-12">
           {/* Left Sticky Photographic Stage */}
-          <div className="relative lg:sticky lg:top-16 lg:col-span-7 lg:h-[calc(100vh-4rem)] flex flex-col justify-center border-b lg:border-b-0 lg:border-r aurayan-hairline bg-[#080808] p-4 sm:p-8 lg:p-10">
+          <div className="relative lg:sticky lg:top-16 lg:col-span-7 lg:h-[calc(100vh-4rem)] flex flex-col justify-center border-b lg:border-b-0 lg:border-r aurayan-hairline bg-[#101010] p-4 sm:p-8 lg:p-10">
             <div className="w-full overflow-hidden border aurayan-hairline bg-[#080808]">
               {featuredProduct && (
                 <ScrollBottleDissection
@@ -256,7 +256,7 @@ export function HomePage() {
             <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
               <div>
                 <p className="font-mono text-[11px] text-[#D4AF37] tabular-nums">
-                  {activeChapter.index} · {activeChapter.label} · Cap {Math.round(capOpenAmount * 100)}%
+                  {activeChapter.index} · {activeChapter.label}
                 </p>
                 <p className="font-display text-2xl text-[#F5F1E8]">{featuredProduct?.name}</p>
               </div>
@@ -282,7 +282,7 @@ export function HomePage() {
           </div>
 
           {/* Right Reversible Scroll Chapters */}
-          <div className="lg:col-span-5 px-5 sm:px-8 lg:px-12 py-12 lg:py-24 space-y-16 lg:space-y-44">
+          <div className="lg:col-span-5 px-5 sm:px-8 lg:px-12 py-8 lg:py-16 space-y-10 lg:space-y-20">
             {OPENING_CHAPTERS.map((chapter, idx) => {
               const isActive = idx === activeChapterIdx;
               return (
@@ -315,13 +315,13 @@ export function HomePage() {
                           : 'aurayan-hairline text-[#F5F1E8] hover:border-[#D4AF37]'
                       }`}
                     >
-                      {isActive ? 'Active Frame' : 'Preview Frame'}
+                      {isActive ? 'Selected' : 'Discover'}
                     </button>
                     <Link
                       to={`/atelier/${featuredProduct?.slug ?? 'aurayan-noir'}`}
                       className="text-xs text-[#D4AF37] hover:text-[#E2C567] transition-colors border-b border-[#D4AF37]/40 pb-0.5"
                     >
-                      Open manual scrubber →
+                      Explore the fragrance →
                     </Link>
                   </div>
                 </div>
@@ -335,11 +335,11 @@ export function HomePage() {
       <HorizontalShowcase products={products} />
 
       {/* 4. Signature Collection Grid (All 6 Demonstration Fragrances) */}
-      <section className="border-t aurayan-hairline bg-[#0B0B0A] py-20 sm:py-24">
+      <section className="editorial-paper border-t border-[#ddd5c8] py-16 sm:py-20">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between pb-12 border-b aurayan-hairline">
             <div className="space-y-2">
-              <p className="text-xs text-[#D4AF37]">Demonstration Catalogue · Six Creations</p>
+              <p className="editorial-kicker">Six signature scents</p>
               <h2 className="font-display text-4xl sm:text-5xl font-medium text-[#F5F1E8]">
                 The Signature Collection
               </h2>

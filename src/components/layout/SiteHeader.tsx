@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { Menu, Search, ShoppingBag, User, X } from 'lucide-react';
+import { Heart, Menu, Search, ShoppingBag, User, X } from 'lucide-react';
 import { useAurayanStore } from '../../store/useAurayanStore';
 
 const NAV_LINKS = [
@@ -18,7 +18,7 @@ export function SiteHeader() {
   const bagCount = cart.reduce((sum, i) => sum + i.quantity, 0);
 
   return (
-    <header className="sticky top-0 z-40 h-16 w-full border-b aurayan-hairline bg-[#080808]/95">
+    <header className="sticky top-0 z-40 h-16 w-full border-b aurayan-hairline bg-[#101010]/95 backdrop-blur-md">
       <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between gap-3 md:gap-8 px-4 sm:px-8 lg:px-12">
         {/* Zone 1: Single-element display wordmark */}
         <Link
@@ -66,14 +66,17 @@ export function SiteHeader() {
           >
             <User className="h-[18px] w-[18px]" strokeWidth={1.6} />
           </Link>
+          <Link to="/wishlist" aria-label="Wishlist" className="hidden sm:flex h-10 w-9 items-center justify-center text-[#B5AEA0] hover:text-[#F5F1E8] transition-colors">
+            <Heart className="h-[18px] w-[18px]" strokeWidth={1.6} />
+          </Link>
           <button
             type="button"
             onClick={() => setCartDrawerOpen(true)}
             aria-label={`Open shopping bag (${bagCount} items)`}
-            className="inline-flex h-9 sm:h-10 items-center gap-1.5 sm:gap-2 border aurayan-hairline-gold bg-[#D4AF37] px-3 sm:px-4 text-xs font-semibold text-[#080808] hover:bg-[#E2C567] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex h-9 sm:h-10 items-center gap-1.5 px-2 sm:px-3 text-xs text-[#F5F1E8] hover:text-[#B99B70] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <ShoppingBag className="h-3.5 w-3.5 sm:h-4 sm:w-4" strokeWidth={1.8} />
-            <span className="tabular-nums">Bag ({bagCount})</span>
+            <span className="tabular-nums">{bagCount}</span>
           </button>
           <button
             type="button"
@@ -91,7 +94,7 @@ export function SiteHeader() {
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="md:hidden border-b aurayan-hairline bg-[#0B0B0A] px-6 py-5"
+          className="fixed inset-16 z-50 md:hidden overflow-y-auto border-b aurayan-hairline bg-[#101010] px-6 py-8"
         >
           <div className="flex flex-col gap-3">
             {NAV_LINKS.map((item) => (

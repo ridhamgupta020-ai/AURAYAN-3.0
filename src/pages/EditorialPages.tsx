@@ -53,7 +53,7 @@ export function CraftsmanshipPage() {
           { step: '01', title: 'Heavy Smoked Glass', detail: 'UV-filtering tinted vessels stabilize fragile bergamot, cypress, and rose absolutes over prolonged aging.' },
           { step: '02', title: 'Brushed Brass Hardware', detail: 'Weighted magnetic caps and crimped atomizer collars finished in satin champagne gold and dark gunmetal.' },
           { step: '03', title: 'Slow Cold Maceration', detail: 'Concentrates rest in dark vessels to marry volatile citrus openings with resinous oud and labdanum bases.' },
-          { step: '04', title: 'Layered Photo Inspection', detail: 'Explore aligned studio photography, cap-opening masking, and macro atomizer detail with zero WebGL.' },
+          { step: '04', title: 'A considered reveal', detail: 'Explore the bottle form and fragrance details through considered studio imagery.' },
         ].map((item) => (
           <div key={item.step} className="border aurayan-hairline bg-[#0E0E0D] p-7 space-y-3">
             <p className="font-mono text-xs text-[#D4AF37] tabular-nums">{item.step}</p>

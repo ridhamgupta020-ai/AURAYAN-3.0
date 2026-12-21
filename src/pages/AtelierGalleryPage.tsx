@@ -10,9 +10,7 @@ type GalleryMode = 'dissection' | 'studio' | 'atomizer' | 'environment';
 
 /**
  * Pure image-based interactive Atelier replacing the retired 3D Viewer.
- * Provides layered cap-opening inspection, macro gold atomizer close-up,
- * environment photography, click/hover zoom, and honest disclosure regarding
- * pending commercial multi-frame 360° turntable photography.
+ * Provides an image-led interactive studio presentation of each fragrance.
  */
 export function AtelierGalleryPage() {
   const { slug } = useParams();
@@ -174,7 +172,7 @@ export function AtelierGalleryPage() {
             <div className="space-y-5 border-b aurayan-hairline pb-6">
               <div className="flex items-center justify-between text-xs">
                 <label htmlFor="cap-opening-slider" className="text-[#F5F1E8] font-medium">
-                  Cap Opening &amp; Mist Scrub
+                  Fragrance reveal
                 </label>
                 <span className="font-mono text-[#D4AF37] tabular-nums">
                   {Math.round(openProgress * 100)}%
@@ -195,14 +193,14 @@ export function AtelierGalleryPage() {
                   onClick={() => setOpenProgress(0)}
                   className="h-8 border aurayan-hairline px-3 text-[11px] text-[#CFC9BC] hover:border-[#D4AF37] cursor-pointer"
                 >
-                  Sealed (0%)
+                  Closed
                 </button>
                 <button
                   type="button"
                   onClick={() => setOpenProgress(0.55)}
                   className="h-8 border aurayan-hairline px-3 text-[11px] text-[#CFC9BC] hover:border-[#D4AF37] cursor-pointer"
                 >
-                  Mid-Lift (55%)
+                  Opening
                 </button>
                 <button
                   type="button"
@@ -267,7 +265,7 @@ export function AtelierGalleryPage() {
           <div className="border aurayan-hairline bg-[#111110] p-4 space-y-1.5 text-[11px] leading-relaxed text-[#9E988C]">
             <p className="text-[#F5F1E8] font-medium">Photography Asset Note</p>
             <p>
-              AURAYAN 2.0 renders strictly with real photography, CSS clip-path masking, and Canvas 2D mist particles — zero WebGL or runtime 3D geometry. Independent transparent PNG cutouts and multi-frame 360° turntable sequences are not yet supplied in this workspace, so no synthetic 360° rotation is claimed.
+              Explore the considered details of each bottle through studio photography and a smooth, interactive viewing experience.
             </p>
           </div>
         </aside>
