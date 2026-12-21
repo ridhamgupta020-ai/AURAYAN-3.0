@@ -1,17 +1,42 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import { getOAuthCallbackUrl, isSupabaseConfigured, supabase } from '../lib/supabase';
 import { exchangeOAuthCodeOnce } from '../lib/authCallback';
 import { getOAuthCallbackErrorMessage, getSafeAuthDestination } from '../lib/authUrl';
 import { useAurayanStore } from '../store/useAurayanStore';
 import { authLoginSchema, authRegisterSchema } from '../utils/validation';
 
+function AuthLayout({ eyebrow, title, description, children }: { eyebrow: string; title: string; description: string; children: ReactNode }) {
+  return (
+    <main className="auth-page">
+      <section className="auth-photography" aria-label="AURAYAN fragrance campaign">
+        <img src="/src/assets/images/hero_aurayan_obsidian_1797789563688.jpg" alt="AURAYAN black glass fragrance on a sculpted stone pedestal" />
+        <div className="auth-photo-shade" />
+        <p className="auth-photo-eyebrow">PRIVATE SALON · HAUTE PARFUMERIE</p>
+        <div className="auth-photo-copy">
+          <h2>Scent composed<br />for stillness<br />and permanence.</h2>
+          <p>Access your saved fragrances, delivery addresses, and orders in one private archive.</p>
+        </div>
+      </section>
+      <section className="auth-form-panel">
+        <div className="auth-form-wrap">
+          <p className="auth-eyebrow">{eyebrow}</p>
+          <h1>{title}</h1>
+          <p className="auth-description">{description}</p>
+          {children}
+        </div>
+      </section>
+    </main>
+  );
+}
+
 function PreviewNotice() {
   if (isSupabaseConfigured) return null;
   return (
     <div className="border aurayan-hairline-gold bg-[#14110a] px-4 py-3 text-xs leading-relaxed text-[#D4AF37]">
       Supabase environment variables are not configured in this preview. Authentication uses a transparent local preview session stored in your browser.
-    </div>
+    </AuthLayout>
   );
 }
 
@@ -84,13 +109,9 @@ export function LoginPage() {
   };
 
   return (
-    <div className="mx-auto max-w-md px-5 py-16 sm:py-24 space-y-6">
-      <div className="space-y-2 text-center">
-        <p className="text-xs text-[#D4AF37]">Member Access</p>
-        <h1 className="font-display text-4xl text-[#F5F1E8]">Sign In</h1>
-      </div>
+    <AuthLayout eyebrow="MEMBER ACCESS" title="Sign In" description="Enter your details to continue to your private fragrance archive.">
       <PreviewNotice />
-      <form onSubmit={handleLogin} className="border aurayan-hairline bg-[#0E0E0D] p-7 space-y-4">
+      <form onSubmit={handleLogin} className="auth-form">
         {error && <p className="text-xs text-[#e37d8e]">{error}</p>}
         <div>
           <label htmlFor="login-email" className="block text-xs text-[#B5AEA0] mb-1.5">Email</label>
@@ -155,7 +176,7 @@ export function RegisterPage() {
   };
 
   return (
-    <div className="mx-auto max-w-md px-5 py-16 sm:py-24 space-y-6">
+    <AuthLayout eyebrow="CREATE YOUR ACCOUNT" title="Register" description="Create your private AURAYAN account to save your fragrance selections.">
       <div className="space-y-2 text-center">
         <p className="text-xs text-[#D4AF37]">Create Account</p>
         <h1 className="font-display text-4xl text-[#F5F1E8]">Register</h1>
@@ -187,7 +208,7 @@ export function RegisterPage() {
           Already registered? <Link to="/login" className="text-[#D4AF37] hover:underline">Sign In</Link>
         </p>
       </form>
-    </div>
+    </AuthLayout>
   );
 }
 
