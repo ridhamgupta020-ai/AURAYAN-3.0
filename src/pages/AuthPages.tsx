@@ -9,18 +9,18 @@ import { authLoginSchema, authRegisterSchema } from '../utils/validation';
 
 function AuthLayout({ eyebrow, title, description, children }: { eyebrow: string; title: string; description: string; children: ReactNode }) {
   return (
-    <main className="auth-page">
-      <section className="auth-photography" aria-label="AURAYAN fragrance campaign">
-        <img src="/src/assets/images/hero_aurayan_obsidian_1797789563688.jpg" alt="AURAYAN black glass fragrance on a sculpted stone pedestal" />
-        <div className="auth-photo-shade" />
+    <main className="auth-layout">
+      <section className="auth-visual" aria-label="AURAYAN fragrance campaign">
+        <img className="auth-visual-image" src="/src/assets/images/hero_aurayan_obsidian_1797789563688.jpg" alt="AURAYAN black glass fragrance on a sculpted stone pedestal" />
+        <div className="auth-visual-shade" />
         <p className="auth-photo-eyebrow">PRIVATE SALON · HAUTE PARFUMERIE</p>
-        <div className="auth-photo-copy">
+        <div className="auth-visual-copy">
           <h2>Scent composed<br />for stillness<br />and permanence.</h2>
           <p>Access your saved fragrances, delivery addresses, and orders in one private archive.</p>
         </div>
       </section>
-      <section className="auth-form-panel">
-        <div className="auth-form-wrap">
+      <section className="auth-panel">
+        <div className="auth-form">
           <p className="auth-eyebrow">{eyebrow}</p>
           <h1>{title}</h1>
           <p className="auth-description">{description}</p>
@@ -111,7 +111,7 @@ export function LoginPage() {
   return (
     <AuthLayout eyebrow="MEMBER ACCESS" title="Sign In" description="Enter your details to continue to your private fragrance archive.">
       <PreviewNotice />
-      <form onSubmit={handleLogin} className="auth-form">
+      <form onSubmit={handleLogin} className="auth-fields">
         {error && <p className="text-xs text-[#e37d8e]">{error}</p>}
         <div>
           <label htmlFor="login-email" className="block text-xs text-[#B5AEA0] mb-1.5">Email</label>
