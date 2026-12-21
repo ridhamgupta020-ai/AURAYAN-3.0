@@ -53,6 +53,7 @@ interface AurayanState {
 
   // Auth (Preview local session or mirrored Supabase session)
   signInPreview: (email: string, fullName: string, role?: UserProfile['role']) => void;
+  setSupabaseUser: (user: { id: string; email: string; fullName: string; phone?: string | null }) => void;
   signOutUser: () => void;
   updateProfile: (patch: Partial<Pick<UserProfile, 'fullName' | 'phone'>>) => void;
 
@@ -330,9 +331,24 @@ export const useAurayanStore = create<AurayanState>()(
         get().pushToast(`Signed in to preview session as ${fullName || email}.`);
       },
 
+      setSupabaseUser: (user) => {
+        set({
+          user: {
+            id: user.id,
+            email: user.email,
+            fullName: user.fullName || user.email.split('@')[0] || 'AURAYAN Member',
+            phone: user.phone ?? '',
+            role: 'customer',
+            isAuthenticated: true,
+            authMode: 'supabase',
+          },
+        });
+      },
+
       signOutUser: () => {
+        const wasAuthenticated = get().user.isAuthenticated;
         set({ user: DEFAULT_USER });
-        get().pushToast('Signed out.', 'neutral');
+        if (wasAuthenticated) get().pushToast('Signed out.', 'neutral');
       },
 
       updateProfile: (patch) => {

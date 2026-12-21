@@ -3,10 +3,13 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Suspense, lazy, useEffect } from 'react';
+import { Suspense, lazy, useEffect, useState, type ReactNode } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Layout } from './components/layout/Layout';
+import { supabase } from './lib/supabase';
+import { useAurayanStore } from './store/useAurayanStore';
+import { canAccessProtectedRoute } from './lib/authUrl';
 
 const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
 const ShopPage = lazy(() => import('./pages/ShopPage').then((m) => ({ default: m.ShopPage })));
@@ -53,10 +56,102 @@ function PageLoader() {
   );
 }
 
+function syncSupabaseUser(user: { id: string; email?: string; phone?: string; user_metadata?: Record<string, unknown> } | null) {
+  const store = useAurayanStore.getState();
+  if (!user?.email) {
+    store.signOutUser();
+    return;
+  }
+  store.setSupabaseUser({
+    id: user.id,
+    email: user.email,
+    fullName: String(user.user_metadata?.full_name ?? ''),
+    phone: user.phone,
+  });
+}
+
+function AuthSessionSync() {
+  useEffect(() => {
+    const client = supabase;
+    if (!client) return;
+
+    let active = true;
+    void client.auth.getSession().then(({ data, error }) => {
+      if (active) syncSupabaseUser(error ? null : data.session?.user ?? null);
+    });
+    const { data: { subscription } } = client.auth.onAuthStateChange((_event, session) => {
+      syncSupabaseUser(session?.user ?? null);
+    });
+
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
+  }, []);
+
+  return null;
+}
+
+function ProtectedRoute({ children, adminOnly = false }: { children: ReactNode; adminOnly?: boolean }) {
+  const [status, setStatus] = useState<'checking' | 'allowed' | 'denied'>(supabase ? 'checking' : 'allowed');
+
+  useEffect(() => {
+    const client = supabase;
+    if (!client) {
+      setStatus('allowed');
+      return;
+    }
+
+    let active = true;
+    const checkUser = async (userId: string) => {
+      if (!adminOnly) {
+        if (active) setStatus(canAccessProtectedRoute(true, null, false) ? 'allowed' : 'denied');
+        return;
+      }
+      const { data: role, error: roleError } = await client
+        .from('user_roles')
+        .select('role')
+        .eq('user_id', userId)
+        .in('role', ['admin', 'super_admin'])
+        .maybeSingle();
+      if (active) setStatus(canAccessProtectedRoute(true, roleError ? null : role?.role, true) ? 'allowed' : 'denied');
+    };
+    const verify = async () => {
+      const { data, error } = await client.auth.getSession();
+      const user = data.session?.user;
+      if (error || !user) {
+        if (active) setStatus('denied');
+        return;
+      }
+      await checkUser(user.id);
+    };
+    void verify();
+    const { data: { subscription } } = client.auth.onAuthStateChange((_event, session) => {
+      if (!session?.user) {
+        setStatus('denied');
+      } else if (!adminOnly) {
+        setStatus('allowed');
+      } else {
+        setStatus('checking');
+        queueMicrotask(() => { void checkUser(session.user.id); });
+      }
+    });
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
+  }, [adminOnly]);
+
+  if (status === 'checking') return <PageLoader />;
+  if (status === 'denied') return <Navigate to="/login" replace />;
+  return <>{children}</>;
+}
+
 export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
+        <AuthSessionSync />
         <ScrollToTop />
         <Suspense fallback={<PageLoader />}>
           <Routes>
@@ -85,8 +180,8 @@ export default function App() {
             <Route path="/checkout" element={<Layout><CheckoutPage /></Layout>} />
             <Route path="/order-confirmation/:orderNumber" element={<Layout><OrderConfirmationPage /></Layout>} />
             <Route path="/track-order" element={<Layout><TrackOrderPage /></Layout>} />
-            <Route path="/account" element={<Layout><AccountDashboardPage /></Layout>} />
-            <Route path="/admin" element={<Layout><AdminDashboardPage /></Layout>} />
+            <Route path="/account" element={<ProtectedRoute><Layout><AccountDashboardPage /></Layout></ProtectedRoute>} />
+            <Route path="/admin" element={<ProtectedRoute adminOnly><Layout><AdminDashboardPage /></Layout></ProtectedRoute>} />
             <Route path="/legal/:section" element={<Layout><LegalPage /></Layout>} />
             <Route path="*" element={<Layout><NotFoundPage /></Layout>} />
           </Routes>

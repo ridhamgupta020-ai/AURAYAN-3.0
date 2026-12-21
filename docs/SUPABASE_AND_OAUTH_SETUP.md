@@ -1,70 +1,73 @@
-# AURAYAN — Supabase & Google OAuth Setup Guide
+# AURAYAN — Supabase and Google OAuth setup
 
-## 1. Create a Fresh Supabase Project
+## App environment
 
-Create a brand-new Supabase project to maintain complete isolation from any previous application.
-
-1. In Supabase Dashboard, copy your **Project URL** and **Publishable (Anon) Key**.
-2. Create a local `.env` file from `.env.example`:
+Copy `.env.example` to `.env.local` and fill in the Supabase project URL and
+publishable key from the intended project. The browser client also accepts the
+legacy `VITE_SUPABASE_ANON_KEY` variable. Never place a service-role key or
+Google client secret in a `VITE_*` variable.
 
 ```env
 VITE_APP_NAME=AURAYAN
-VITE_APP_URL=http://localhost:5173
+VITE_APP_URL=https://YOUR_VERIFIED_PRODUCTION_DOMAIN
 VITE_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
 VITE_SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_KEY
 ```
 
-Never place `SUPABASE_SERVICE_ROLE_KEY` or Google OAuth client secrets in frontend code or `VITE_*` variables.
+OAuth redirects use `window.location.origin` in the browser, so local sign-in
+uses the running Vite origin and production sign-in uses the active deployed
+origin. `VITE_APP_URL` is only a non-browser fallback. Production builds reject
+localhost as that fallback.
 
-## 2. Run SQL Migrations
+The dev script serves on port **3000**. The local Supabase config allows both
+ports 3000 and 5173 to support older local setups. After changing environment
+variables, restart Vite.
 
-Using the Supabase CLI:
+## Supabase Auth settings
 
-```bash
-supabase link --project-ref YOUR_PROJECT_REF
-supabase db push
-```
+In the **confirmed AURAYAN 3.0 Supabase project**:
 
-Migrations applied in order:
-1. `20261220000001_initial_schema.sql` — 26 normalized PostgreSQL tables, enums, constraints, and indexes.
-2. `20261220000002_rls_and_security.sql` — Row Level Security across all tables plus `product-media` and `product-models` storage policies.
-3. `20261220000003_rpc_and_triggers.sql` — Profile auto-provisioning trigger, order status validator, transactional Cash on Delivery RPC (`create_cod_order`) with row-level inventory locks and idempotency keys, and admin progression RPC (`transition_order_status`).
-4. `20261220000004_seed_demo_products.sql` — Demonstration collections, coupons, and settings.
+1. Open **Authentication → URL Configuration**.
+2. Set **Site URL** to the exact production origin, for example
+   `https://YOUR_VERIFIED_PRODUCTION_DOMAIN`.
+3. Add redirect URLs for local and deployed application origins:
+   - `http://localhost:3000/**`
+   - `http://localhost:5173/**`
+   - `https://YOUR_VERIFIED_PRODUCTION_DOMAIN/**`
+   - Any separately used Vercel preview origins, restricted to the team's
+     actual preview domain pattern.
+4. Open **Authentication → Providers → Google**, enable Google, and enter the
+   Google OAuth **Client ID** and **Client Secret** in the dashboard only.
+5. In Google Cloud Console, add the verified production origin and local dev
+   origins as authorized JavaScript origins if the provider configuration
+   requires them. Add this exact **Authorized redirect URI**:
+   `https://YOUR_PROJECT_REF.supabase.co/auth/v1/callback`.
+6. In Vercel Project Settings → Environment Variables, set
+   `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, and optionally
+   `VITE_APP_URL` for the production deployment. Redeploy after updates.
 
-## 3. Deploy Edge Functions
+Do not substitute the local `supabase/config.toml` project name for the hosted
+project reference. The production domain and project reference must be copied
+from the intended dashboards; this repository does not declare a verified
+production domain.
 
-```bash
-supabase functions deploy create-order
-supabase functions deploy cancel-order
-supabase functions deploy admin-update-order
-supabase functions deploy validate-coupon
-```
+## Callback behavior
 
-## 4. Configure Google OAuth
+The client explicitly uses Supabase PKCE flow with automatic URL detection
+disabled. `/auth/callback` exchanges the authorization code once, persists the
+session using the Supabase client, and routes only to `/account` or
+`/reset-password`. Expired/invalid states require a fresh login; state
+validation is not bypassed. Recovery emails also return through this callback.
 
-### Google Cloud Console
-1. Create an OAuth 2.0 Client ID (Web application).
-2. Add your Authorized JavaScript Origins:
-   - `http://localhost:5173`
-   - `https://YOUR_PRODUCTION_DOMAIN`
-3. Add the Authorized Redirect URI:
-   - `https://YOUR_PROJECT_REF.supabase.co/auth/v1/callback`
+Vercel's SPA rewrite sends direct app routes such as `/auth/callback` to
+`index.html`; Vercel serves generated static assets before the fallback rewrite.
+Do not configure a production redirect to localhost.
 
-### Supabase Dashboard
-1. Open **Authentication → Providers → Google**.
-2. Paste your Google Client ID and Client Secret (stored securely inside Supabase, never in the frontend).
-3. Under **Authentication → URL Configuration**:
-   - Site URL: `https://YOUR_PRODUCTION_DOMAIN`
-   - Additional Redirect URLs:
-     - `http://localhost:5173/auth/callback`
-     - `https://YOUR_PRODUCTION_DOMAIN/auth/callback`
+## Database notes
 
-## 5. Promote an Administrator
-
-New accounts always receive the `customer` role via trigger. To assign `super_admin`, execute inside the Supabase SQL Editor:
-
-```sql
-insert into public.user_roles (user_id, role)
-select id, 'super_admin' from public.profiles where email = 'admin@yourdomain.com'
-on conflict (user_id, role) do nothing;
-```
+The existing migrations create profiles and a default customer role from the
+`auth.users` trigger, and create the user's cart and wishlist. They have not
+been confirmed against the current hosted project's migration history. Verify
+the project identity and database before applying migrations. Google provider
+settings, email confirmation, redirect allowlists, and dashboard configuration
+are not managed by the frontend build.

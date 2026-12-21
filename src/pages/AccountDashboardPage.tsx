@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { useAurayanStore } from '../store/useAurayanStore';
+import { supabase } from '../lib/supabase';
 import { formatMoney } from '../utils/commerce';
 import { formatFulfillmentStatus, formatPaymentStatus } from '../utils/orderLifecycle';
 
@@ -22,9 +23,22 @@ export function AccountDashboardPage() {
 
   const [fullName, setFullName] = useState(user.fullName);
   const [phone, setPhone] = useState(user.phone);
+  const [signOutError, setSignOutError] = useState<string | null>(null);
   const [newAddr, setNewAddr] = useState({ label: 'Office', recipientName: '', phone: '', line1: '', city: '', state: '', postalCode: '', country: 'United States' });
 
   const unreadCount = notifications.filter((n) => !n.read).length;
+
+  const handleSignOut = async () => {
+    setSignOutError(null);
+    if (user.authMode === 'supabase' && supabase) {
+      const { error } = await supabase.auth.signOut();
+      if (error) {
+        setSignOutError('Sign out failed. Please try again.');
+        return;
+      }
+    }
+    signOutUser();
+  };
 
   const handleProfileSave = (e: FormEvent) => {
     e.preventDefault();
@@ -51,7 +65,7 @@ export function AccountDashboardPage() {
             Admin Console
           </Link>
           {user.isAuthenticated ? (
-            <button type="button" onClick={signOutUser} className="h-9 border aurayan-hairline px-4 text-xs text-[#B5AEA0] hover:text-[#F5F1E8] cursor-pointer">
+            <button type="button" onClick={() => void handleSignOut()} className="h-9 border aurayan-hairline px-4 text-xs text-[#B5AEA0] hover:text-[#F5F1E8] cursor-pointer">
               Sign Out
             </button>
           ) : (
@@ -61,6 +75,8 @@ export function AccountDashboardPage() {
           )}
         </div>
       </header>
+
+      {signOutError && <p role="alert" className="text-xs text-[#e37d8e]">{signOutError}</p>}
 
       <div className="flex flex-wrap gap-1.5 bg-[#111110] p-1 border aurayan-hairline w-fit">
         {([
