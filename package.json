@@ -13,7 +13,7 @@
     "test": "tsx --test src/utils/commerce.test.ts src/utils/orderLifecycle.test.ts src/utils/fragranceMatcher.test.ts src/lib/authUrl.test.ts"
   },
   "dependencies": {
-    "@google/genai": "^2.4.0",
+    "@google/genai": "^3.12.0",
     "@supabase/supabase-js": "^2.120.1",
     "@tailwindcss/vite": "^4.3.3",
     "@tanstack/react-query": "^5.108.9",
