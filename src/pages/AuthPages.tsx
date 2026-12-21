@@ -36,7 +36,7 @@ function PreviewNotice() {
   return (
     <div className="border aurayan-hairline-gold bg-[#14110a] px-4 py-3 text-xs leading-relaxed text-[#D4AF37]">
       Supabase environment variables are not configured in this preview. Authentication uses a transparent local preview session stored in your browser.
-    </AuthLayout>
+    </div>
   );
 }
 
@@ -134,7 +134,7 @@ export function LoginPage() {
           New to AURAYAN? <Link to="/register" className="text-[#D4AF37] hover:underline">Create an account</Link>
         </p>
       </form>
-    </div>
+    </AuthLayout>
   );
 }
 
