@@ -111,9 +111,6 @@ export function SiteHeader() {
               <Link to="/track-order" onClick={() => setMobileOpen(false)} className="py-2 text-[#B5AEA0] hover:text-[#F5F1E8]">
                 Track Order
               </Link>
-              <Link to="/admin" onClick={() => setMobileOpen(false)} className="py-2 text-[#B5AEA0] hover:text-[#F5F1E8]">
-                Admin
-              </Link>
               <Link to="/login" onClick={() => setMobileOpen(false)} className="py-2 text-[#B5AEA0] hover:text-[#F5F1E8]">
                 Sign In
               </Link>

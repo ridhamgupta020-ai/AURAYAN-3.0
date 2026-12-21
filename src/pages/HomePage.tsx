@@ -37,13 +37,13 @@ const OPENING_CHAPTERS: OpeningChapter[] = [
     index: '03',
     label: 'Reveal',
     title: 'Machined Gold Atomizer Core',
-    copy: 'Beneath the collar, the real macro gold atomizer photograph emerges surrounded by drifting Canvas 2D mist particles and warm rim light.',
+    copy: 'A warm amber accord rises from the heart, softened by the glow of resin and precious woods.',
   },
   {
     index: '04',
     label: 'Presentation',
     title: 'Layered Depth Without 3D',
-    copy: 'The vessel eases smoothly aside to frame olfactory notes and bottle specifications — zero WebGL, zero GLB downloads, crisp native photography.',
+    copy: 'A considered composition of scent and form, made to linger long after the first impression.',
   },
 ];
 
@@ -205,13 +205,13 @@ export function HomePage() {
         <div className="relative z-20 mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 pb-16 pt-28 sm:pb-24">
           <div ref={heroCopyRef} className="max-w-2xl space-y-6">
             <p className="text-xs tracking-[0.2em] text-[#D4AF37]">
-              AURAYAN 2.0 · Haute Parfumerie · Collection 2026
+              AURAYAN · Haute Parfumerie
             </p>
             <h1 className="font-display text-[clamp(2.85rem,6.4vw,5.6rem)] font-medium leading-[1.0] text-[#F5F1E8]">
-              Architecture of Shadow and Gold
+              The Art of Leaving an Impression
             </h1>
             <p className="max-w-xl text-base leading-relaxed text-[#CFC9BC] sm:text-lg">
-              Six signature extraits revealed through layered studio photography, reversible cap-opening choreography, and atmospheric environments.
+              Fragrance with presence. Six singular compositions, each made to become part of your story.
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <Link

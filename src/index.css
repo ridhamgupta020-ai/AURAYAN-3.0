@@ -1,22 +1,31 @@
 @import "tailwindcss";
 
 @theme {
-  --color-obsidian: #080808;
+  --color-obsidian: #0b0b0b;
   --color-obsidian-soft: #111110;
   --color-obsidian-elevated: #171614;
-  --color-champagne: #d4af37;
-  --color-champagne-soft: #e2c567;
-  --color-champagne-dim: #9c7f22;
+  --color-champagne: #c4a478;
+  --color-champagne-soft: #dfc49d;
+  --color-champagne-dim: #927550;
   --color-ivory: #f5f1e8;
   --color-ivory-muted: #b5aea0;
   --color-ivory-subtle: #8b8477;
-  --color-emerald-deep: #12382c;
+  --color-emerald-deep: #19372d;
   --color-burgundy-royal: #491b25;
 
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
+
+@layer base {
+  ::selection { background: #c4a478; color: #0b0b0b; }
+  a, button { transition-timing-function: cubic-bezier(.2,.7,.2,1); }
+}
+
+.editorial-kicker { color: #c4a478; font-size: .66rem; letter-spacing: .24em; text-transform: uppercase; }
+.editorial-link { border-bottom: 1px solid #c4a478; padding-bottom: .35rem; transition: color .25s, border-color .25s; }
+.editorial-link:hover { color: #c4a478; }
 
 @layer base {
   html {
