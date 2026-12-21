@@ -10,7 +10,7 @@
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test src/utils/commerce.test.ts src/utils/orderLifecycle.test.ts src/utils/fragranceMatcher.test.ts"
+    "test": "tsx --test src/utils/commerce.test.ts src/utils/orderLifecycle.test.ts src/utils/fragranceMatcher.test.ts src/lib/authUrl.test.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

@@ -1,6 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { getOAuthCallbackUrl, isSupabaseConfigured, supabase } from '../lib/supabase';
+import { exchangeOAuthCodeOnce } from '../lib/authCallback';
+import { getOAuthCallbackErrorMessage, getSafeAuthDestination } from '../lib/authUrl';
 import { useAurayanStore } from '../store/useAurayanStore';
 import { authLoginSchema, authRegisterSchema } from '../utils/validation';
 
@@ -16,6 +18,7 @@ function PreviewNotice() {
 export function LoginPage() {
   const navigate = useNavigate();
   const signInPreview = useAurayanStore((s) => s.signInPreview);
+  const setSupabaseUser = useAurayanStore((s) => s.setSupabaseUser);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -37,11 +40,13 @@ export function LoginPage() {
           password: parsed.data.password,
         });
         if (authErr) throw authErr;
-        signInPreview(
-          data.user?.email ?? parsed.data.email,
-          String(data.user?.user_metadata?.full_name ?? parsed.data.email.split('@')[0]),
-          'customer',
-        );
+        if (!data.user?.id || !data.user.email) throw new Error('The sign-in completed without a user profile.');
+        setSupabaseUser({
+          id: data.user.id,
+          email: data.user.email,
+          fullName: String(data.user.user_metadata?.full_name ?? parsed.data.email.split('@')[0]),
+          phone: data.user.phone,
+        });
       } else {
         const isDemoAdmin = parsed.data.email.toLowerCase().includes('admin');
         signInPreview(
@@ -59,15 +64,23 @@ export function LoginPage() {
   };
 
   const handleGoogleOAuth = async () => {
+    if (busy) return;
     if (!isSupabaseConfigured || !supabase) {
       setError('Google OAuth requires VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY plus Google provider configuration in Supabase.');
       return;
     }
-    const { error: oauthErr } = await supabase.auth.signInWithOAuth({
-      provider: 'google',
-      options: { redirectTo: getOAuthCallbackUrl() },
-    });
-    if (oauthErr) setError(oauthErr.message);
+    setError(null);
+    setBusy(true);
+    try {
+      const { error: oauthErr } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: getOAuthCallbackUrl() },
+      });
+      if (oauthErr) throw oauthErr;
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Google sign-in could not start. Please try again.');
+      setBusy(false);
+    }
   };
 
   return (
@@ -93,8 +106,8 @@ export function LoginPage() {
         <button type="submit" disabled={busy} className="h-11 w-full bg-[#D4AF37] text-xs font-semibold text-[#080808] hover:bg-[#E2C567] disabled:opacity-50 transition-colors cursor-pointer">
           {busy ? 'Signing in...' : 'Sign In'}
         </button>
-        <button type="button" onClick={handleGoogleOAuth} className="h-11 w-full border aurayan-hairline text-xs text-[#F5F1E8] hover:border-[#D4AF37] transition-colors cursor-pointer">
-          Continue with Google (Supabase OAuth)
+        <button type="button" disabled={busy} onClick={handleGoogleOAuth} className="h-11 w-full border aurayan-hairline text-xs text-[#F5F1E8] hover:border-[#D4AF37] disabled:opacity-50 transition-colors cursor-pointer">
+          {busy ? 'Connecting to Google...' : 'Continue with Google'}
         </button>
         <p className="text-center text-xs text-[#8B8477] pt-2">
           New to AURAYAN? <Link to="/register" className="text-[#D4AF37] hover:underline">Create an account</Link>
@@ -125,7 +138,10 @@ export function RegisterPage() {
       const { error: regErr } = await supabase.auth.signUp({
         email: parsed.data.email,
         password: parsed.data.password,
-        options: { data: { full_name: parsed.data.fullName } },
+        options: {
+          data: { full_name: parsed.data.fullName },
+          emailRedirectTo: getOAuthCallbackUrl(),
+        },
       });
       if (regErr) {
         setError(regErr.message);
@@ -187,7 +203,7 @@ export function ForgotPasswordPage() {
     }
     if (isSupabaseConfigured && supabase) {
       const { error } = await supabase.auth.resetPasswordForEmail(email, {
-        redirectTo: `${window.location.origin}/reset-password`,
+        redirectTo: getOAuthCallbackUrl('/reset-password'),
       });
       setStatus(error ? error.message : 'Password recovery instructions sent to your email.');
     } else {
@@ -249,34 +265,75 @@ export function ResetPasswordPage() {
 
 export function AuthCallbackPage() {
   const navigate = useNavigate();
-  const signInPreview = useAurayanStore((s) => s.signInPreview);
+  const setSupabaseUser = useAurayanStore((s) => s.setSupabaseUser);
   const [message, setMessage] = useState('Completing authentication...');
 
   useEffect(() => {
     let active = true;
+    const client = supabase;
     const finish = async () => {
-      if (isSupabaseConfigured && supabase) {
-        const { data, error } = await supabase.auth.getSession();
+      if (!isSupabaseConfigured || !client) {
+        setMessage('OAuth callback ready. Connect VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to activate live Google sign-in.');
+        return;
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const destination = getSafeAuthDestination(params.get('next'));
+      const oauthError = params.get('error') ?? params.get('error_code');
+      if (oauthError) {
+        setMessage(getOAuthCallbackErrorMessage(oauthError, params.get('error_description') ?? ''));
+        return;
+      }
+
+      const code = params.get('code');
+      if (!code) {
+        const { data, error } = await client.auth.getSession();
         if (!active) return;
-        if (error || !data.session?.user) {
-          setMessage('Authentication session could not be verified. Please try signing in again.');
+        if (!error && data.session?.user) {
+          const user = data.session.user;
+          setSupabaseUser({
+            id: user.id,
+            email: user.email ?? '',
+            fullName: String(user.user_metadata?.full_name ?? ''),
+            phone: user.phone,
+          });
+          navigate(destination, { replace: true });
+        } else {
+          setMessage('The callback did not include an authorization code. The request may have expired; start a fresh sign-in.');
+        }
+        return;
+      }
+
+      try {
+        const result = await exchangeOAuthCodeOnce(code, (authorizationCode) =>
+          client.auth.exchangeCodeForSession(authorizationCode),
+        ) as Awaited<ReturnType<typeof client.auth.exchangeCodeForSession>>;
+        if (!active) return;
+        if (result.error || !result.data.session?.user) {
+          setMessage('The sign-in code could not be verified. It may have expired; start a fresh sign-in.');
           return;
         }
-        signInPreview(
-          data.session.user.email ?? 'member@aurayan.app',
-          String(data.session.user.user_metadata?.full_name ?? 'Member'),
-          'customer',
-        );
-        navigate('/account', { replace: true });
-      } else {
-        setMessage('OAuth callback ready. Connect VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to activate live Google sign-in.');
+        const user = result.data.session.user;
+        if (!user.email) {
+          setMessage('The provider did not return an email address. Check Google consent settings and try again.');
+          return;
+        }
+        setSupabaseUser({
+          id: user.id,
+          email: user.email,
+          fullName: String(user.user_metadata?.full_name ?? ''),
+          phone: user.phone,
+        });
+        navigate(destination, { replace: true });
+      } catch {
+        if (active) setMessage('A network or session error interrupted sign-in. Start a fresh request and try again.');
       }
     };
-    finish();
+    void finish();
     return () => {
       active = false;
     };
-  }, [navigate, signInPreview]);
+  }, [navigate, setSupabaseUser]);
 
   return (
     <div className="mx-auto max-w-md px-5 py-24 text-center space-y-4">
