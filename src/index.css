@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --color-obsidian: #0b0b0b;
+  --color-obsidian: #101010;
   --color-obsidian-soft: #111110;
   --color-obsidian-elevated: #171614;
-  --color-champagne: #c4a478;
-  --color-champagne-soft: #dfc49d;
-  --color-champagne-dim: #927550;
+  --color-champagne: #b99b70;
+  --color-champagne-soft: #d5bd98;
+  --color-champagne-dim: #8d7552;
   --color-ivory: #f5f1e8;
   --color-ivory-muted: #b5aea0;
   --color-ivory-subtle: #8b8477;
-  --color-emerald-deep: #19372d;
+  --color-emerald-deep: #243c32;
   --color-burgundy-royal: #491b25;
 
   --font-display: "Cormorant Garamond", Georgia, serif;
@@ -26,10 +26,15 @@
 .editorial-kicker { color: #c4a478; font-size: .66rem; letter-spacing: .24em; text-transform: uppercase; }
 .editorial-link { border-bottom: 1px solid #c4a478; padding-bottom: .35rem; transition: color .25s, border-color .25s; }
 .editorial-link:hover { color: #c4a478; }
+.editorial-paper { background: #f5f1e8; color: #101010; }
+.editorial-paper .editorial-kicker { color: #806747; }
+.editorial-button { background: #101010; color: #f5f1e8; transition: background .25s, color .25s; }
+.editorial-button:hover { background: #243c32; }
+.product-image-stage { background: linear-gradient(140deg,#e9e2d6,#f7f4ed 52%,#ddd1be); }
 
 @layer base {
   html {
-    background-color: #080808;
+    background-color: #101010;
     color: #f5f1e8;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
@@ -37,7 +42,7 @@
   }
 
   body {
-    background-color: #080808;
+    background-color: #101010;
     color: #f5f1e8;
     overflow-x: clip;
     min-height: 100vh;
@@ -50,7 +55,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #d4af37;
+    outline: 2px solid #b99b70;
     outline-offset: 2px;
   }
 
@@ -68,7 +73,7 @@
 }
 
 .aurayan-hairline-gold {
-  border-color: rgba(212, 175, 55, 0.28);
+  border-color: rgba(185, 155, 112, 0.28);
 }
 
 /* Custom sleek dark scrollbar */
@@ -78,16 +83,16 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #080808;
+  background: #101010;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(212, 175, 55, 0.26);
+  background: rgba(185, 155, 112, 0.26);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(212, 175, 55, 0.45);
+  background: rgba(185, 155, 112, 0.45);
 }
 
 @media (prefers-reduced-motion: reduce) {

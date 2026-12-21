@@ -61,9 +61,6 @@ export function AccountDashboardPage() {
           <p className="text-xs text-[#8B8477]">{user.email}</p>
         </div>
         <div className="flex items-center gap-3">
-          <Link to="/admin" className="h-9 inline-flex items-center border aurayan-hairline px-4 text-xs text-[#F5F1E8] hover:border-[#D4AF37]">
-            Admin Console
-          </Link>
           {user.isAuthenticated ? (
             <button type="button" onClick={() => void handleSignOut()} className="h-9 border aurayan-hairline px-4 text-xs text-[#B5AEA0] hover:text-[#F5F1E8] cursor-pointer">
               Sign Out

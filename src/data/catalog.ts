@@ -418,7 +418,7 @@ export const JOURNAL_ENTRIES: JournalEntry[] = [
 export const FAQ_ITEMS = [
   {
     q: 'Are the products shown currently commercial inventory?',
-    a: 'All six fragrances, prices, reviews, and stock quantities on this storefront are clearly identified demonstration records created to showcase the AURAYAN 2.0 platform until commercial details are finalized.',
+    a: 'Fragrance details, prices, and stock shown here are illustrative demonstration records until commercial product information is finalized.',
   },
   {
     q: 'How does Cash on Delivery checkout work?',
@@ -429,8 +429,8 @@ export const FAQ_ITEMS = [
     a: 'Every order progresses through validated stages: Pending, Confirmed, Processing, Packed, Shipped, Out for Delivery, and Delivered. Cancellation is permitted prior to dispatch.',
   },
   {
-    q: 'Does AURAYAN 2.0 use runtime 3D models or WebGL?',
-    a: 'No. Every animation—including hero parallax, scroll-driven bottle-cap separation, atomizer reveal, and horizontal six-fragrance transitions—is built purely with photorealistic studio photography, GSAP ScrollTrigger, Lenis, CSS masking, and lightweight Canvas 2D fragrance particles.',
+    q: 'How are the fragrances presented?',
+    a: 'Each fragrance is presented through studio photography and an interactive, scroll-led experience designed to bring its character into focus.',
   },
   {
     q: 'How is Supabase connected to the storefront?',
