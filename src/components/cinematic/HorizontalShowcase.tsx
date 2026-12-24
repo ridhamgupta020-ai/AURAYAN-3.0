@@ -132,11 +132,11 @@ export function HorizontalShowcase({ products }: HorizontalShowcaseProps) {
                   }}
                 />
 
-                <div className="relative z-10 mx-auto flex h-full max-w-[1440px] items-center px-12 pt-16">
-                  <div className="grid w-full grid-cols-12 items-center gap-12">
+                <div className="relative z-10 mx-auto flex h-full w-full max-w-[1200px] items-center px-6 xl:px-10 pt-16">
+                  <div className="grid w-full min-w-0 grid-cols-12 items-center gap-8 xl:gap-12">
                     {/* Editorial Copy Column */}
                     <div
-                      className={`col-span-5 space-y-6 ${
+                      className={`col-span-5 min-w-[280px] space-y-6 ${
                         reversed ? 'order-2 pl-6' : 'order-1 pr-6'
                       }`}
                     >
@@ -146,10 +146,10 @@ export function HorizontalShowcase({ products }: HorizontalShowcaseProps) {
                       >
                         {String(idx + 1).padStart(2, '0')} / {String(products.length).padStart(2, '0')} · {product.collectionName}
                       </p>
-                      <h2 className="font-display text-6xl font-medium leading-[1.02] text-[#F5F1E8]">
+                      <h2 className="font-display text-5xl xl:text-6xl font-medium leading-[1.08] break-words text-[#F5F1E8]">
                         {product.name}
                       </h2>
-                      <p className="text-base leading-relaxed text-[#CFC9BC] max-w-md">
+                      <p className="text-base leading-relaxed text-[#CFC9BC] max-w-md min-w-0 break-words">
                         {product.description}
                       </p>
 
