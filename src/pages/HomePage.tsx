@@ -241,7 +241,7 @@ export function HomePage() {
       >
         <div className="mx-auto grid max-w-[1440px] grid-cols-1 lg:grid-cols-12">
           {/* Left Sticky Photographic Stage */}
-          <div className="relative lg:sticky lg:top-16 lg:col-span-7 lg:h-[calc(100vh-4rem)] flex flex-col justify-center border-b lg:border-b-0 lg:border-r aurayan-hairline bg-[#101010] p-4 sm:p-8 lg:p-10">
+          <div className="relative lg:sticky lg:top-16 lg:col-span-7 lg:h-[calc(100vh-4rem)] min-h-[55vh] flex flex-col justify-center border-b lg:border-b-0 lg:border-r aurayan-hairline bg-[#101010] p-4 sm:p-8 lg:p-10">
             <div className="w-full overflow-hidden border aurayan-hairline bg-[#080808]">
               {featuredProduct && (
                 <ScrollBottleDissection
@@ -302,21 +302,9 @@ export function HomePage() {
                     {chapter.copy}
                   </p>
                   <div className="mt-6 flex flex-wrap items-center gap-4">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setOpeningProgress(
-                          idx === 0 ? 0 : idx === 1 ? 0.36 : idx === 2 ? 0.68 : 0.96,
-                        )
-                      }
-                      className={`h-9 px-4 text-xs font-medium border transition-colors cursor-pointer ${
-                        isActive
-                          ? 'aurayan-hairline-gold bg-[#D4AF37] text-[#080808]'
-                          : 'aurayan-hairline text-[#F5F1E8] hover:border-[#D4AF37]'
-                      }`}
-                    >
-                      {isActive ? 'Selected' : 'Discover'}
-                    </button>
+                    {isActive && (
+                      <span className="inline-flex h-9 items-center border aurayan-hairline px-4 text-xs font-medium text-[#CFC9BC]" aria-label="Current chapter">Selected</span>
+                    )}
                     <Link
                       to={`/atelier/${featuredProduct?.slug ?? 'aurayan-noir'}`}
                       className="text-xs text-[#D4AF37] hover:text-[#E2C567] transition-colors border-b border-[#D4AF37]/40 pb-0.5"
@@ -398,7 +386,7 @@ export function HomePage() {
             <div className="flex flex-wrap gap-4">
               <Link
                 to="/craftsmanship"
-                className="inline-flex h-11 items-center gap-2 border aurayan-hairline-gold px-6 text-xs font-medium text-[#F5F1E8] hover:bg-[#D4AF37] hover:text-[#080808] transition-colors"
+                className="inline-flex h-11 items-center gap-2 bg-[#D4AF37] px-6 text-xs font-semibold text-[#080808] hover:bg-[#E2C567] transition-colors"
               >
                 Read Craftsmanship
               </Link>
